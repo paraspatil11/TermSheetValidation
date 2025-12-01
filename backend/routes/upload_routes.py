@@ -24,20 +24,27 @@ async def upload_term_sheet(file: UploadFile = File(...)):
 
         # Extract fields using parser
         print(f"\n📄 Extracting fields from: {save_path}")
-        extracted = parser_service.extract_fields(save_path)
+        parse_result = parser_service.extract_fields_with_type(save_path)
 
-        print("\n🧩 Extracted fields output:")
-        print(extracted)
+        print("\n🧩 Parser output:")
+        print(parse_result)
+
+        # Extract components
+        document_type = parse_result.get("document_type", "unknown")
+        extracted_fields = parse_result.get("extracted_fields", {})
+        raw_text = parse_result.get("raw_text", "")
 
         # Fallback safeguard
-        if not extracted or "error" in extracted:
-            extracted = {"warning": "No structured fields extracted"}
+        if not extracted_fields or "error" in extracted_fields:
+            extracted_fields = {"warning": "No structured fields extracted"}
 
         doc = {
             "filename": file.filename,
             "path": save_path,
             "status": "parsed",
-            "extracted_fields": extracted,
+            "document_type": document_type,
+            "extracted_fields": extracted_fields,
+            "raw_text": raw_text,
         }
 
         result = await db["uploads"].insert_one(doc)

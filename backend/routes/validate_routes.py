@@ -45,7 +45,7 @@ async def validate(upload_id: str):
         validation_result = validator_service.validate_fields(
             extracted_fields=extracted,
             document_type=document_type,
-            deep_check=False
+            deep_check=True  # Enable deep check for AI summary
         )
 
         # Fix: ensure dict
@@ -63,12 +63,13 @@ async def validate(upload_id: str):
             "issues": validation_result.get("issues", []),
             "score": validation_result.get("score", 0),
             "summary": validation_result.get("summary", "No summary"),
-            "status": validation_result.get("status", "Unknown"),
+            "ai_summary": validation_result.get("ai_summary", "AI summary not available."),
+            "status": validation_result.get("status", "Failed"),
         }
 
         result = await db["validation_results"].insert_one(vdoc)
 
-        # 4. Return response
+        # 4. Return response, ensuring validation_id is present
         return {
             "message": "AI validation completed ✅",
             "validation_id": str(result.inserted_id),
@@ -76,6 +77,7 @@ async def validate(upload_id: str):
             "score": vdoc["score"],
             "status": vdoc["status"],
             "summary": vdoc["summary"],
+            "ai_summary": vdoc["ai_summary"],
             "issues": vdoc["issues"],
             "validated_fields": vdoc["validated_fields"],
         }

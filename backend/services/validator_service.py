@@ -80,128 +80,88 @@ def validate_fields(extracted_fields: dict, document_type: str = "unknown", deep
     """
 
     # ---------------------------------------------------------
-    # 🔥 FIXED: Always use correct schema — fallback improved
+    # 1. Get schema for detected document type
     # ---------------------------------------------------------
-    if document_type in MASTER_SCHEMAS:
-        schema = MASTER_SCHEMAS[document_type]
-    else:
-        # fallback if unknown
-        schema = MASTER_SCHEMAS.get("unknown", {})
-
+    if document_type not in MASTER_SCHEMAS:
+        log(f"Warning: document_type '{document_type}' not in schemas, using 'unknown'")
+        document_type = "unknown"
+    
+    schema = MASTER_SCHEMAS.get(document_type, {})
     required_fields = schema.get("required_fields", [])
-    optional_fields = schema.get("optional_fields", [])
-
-    # 🔥 CRITICAL FIX — if schema had empty required fields, fallback to generic fields
+    
+    # Only use basic fields for unknown types
     if not required_fields:
-        required_fields = [
-            "Company Name", "Date", "Investor", "Investment Amount",
-            "Valuation (Pre-Money)", "Valuation (Post-Money)",
-            "Equity to be Issued", "Issuer", "ISIN",
-            "Issue Date", "Redemption Date"
-        ]
-
-    log(f"Validating doc_type={document_type}, required={required_fields}")
+        required_fields = ["Date", "Amount"]  # Bare minimum for unknown docs
+    
+    log(f"Validating doc_type={document_type}, required fields: {required_fields}")
 
     # ---------------------------------------------------------
-    # 2. Check presence
+    # 2. Check field presence
     # ---------------------------------------------------------
-    missing = []
-    present = {}
-
-    for field in required_fields:
-        if field in extracted_fields and extracted_fields[field]:
-            present[field] = extracted_fields[field]
-        else:
-            missing.append(field)
-
-    # ---------------------------------------------------------
-    # BASE SCORE
-    # ---------------------------------------------------------
+    missing = [
+        field for field in required_fields 
+        if field not in extracted_fields or not extracted_fields[field]
+    ]
+    present_count = len(required_fields) - len(missing)
+    
+    # Base score on completeness
     completeness_score = (
-        (len(present) / len(required_fields)) * 100 if required_fields else 100
+        (present_count / len(required_fields)) * 100 if required_fields else 100
     )
 
-    # RETURN SIMPLE RESULT IF DEEP CHECK OFF
-    if not deep_check or completeness_score < 30:
-        return {
-            "document_type": document_type,
-            "validated_fields": present,
-            "issues": [f"Missing required fields: {missing}"] if missing else [],
-            "score": round(completeness_score),
-            "summary": f"{len(present)}/{len(required_fields)} required fields present.",
-            "status": "Failed ❌" if completeness_score < 60 else "Needs Review ⚠️",
-        }
+    # ---------------------------------------------------------
+    # 3. Generate initial summary & status
+    # ---------------------------------------------------------
+    summary = f"{present_count}/{len(required_fields)} required fields present."
+    issues = [f"Missing required fields: {', '.join(missing)}"] if missing else []
+    
+    # Simplified Status Logic
+    status = "Validated" if completeness_score >= 60 else "Failed"
 
     # ---------------------------------------------------------
-    # 3. Deep validation using Gemini
+    # 4. Deep validation with AI for a better summary
     # ---------------------------------------------------------
-    prompt = f"""
-You are validating a financial term sheet.
+    ai_summary = "AI summary not generated for basic validation."
+    
+    if deep_check and completeness_score > 30:
+        prompt = f"""
+Analyze the extracted fields from a financial term sheet and provide a concise, one-sentence AI summary of the validation status.
 
-Document Type: {document_type}
+- Document Type: {document_type}
+- Extracted Fields: {json.dumps(extracted_fields, indent=2)}
+- Required Fields: {required_fields}
+- Initial Assessment: {summary} with issues: {issues}
 
-Extracted Fields:
-{json.dumps(extracted_fields, indent=2)}
-
-Required Fields:
-{json.dumps(required_fields, indent=2)}
-
-Perform:
-- Format checking
-- Logical consistency
-- Percentage/currency checks
-- Highlight incorrect values
-
-Return ONLY valid JSON:
-{{
-  "validated_fields": {{}},
-  "issues": [],
-  "score": 0,
-  "summary": ""
-}}
+Based on all this, what is the most critical validation outcome? (e.g., "The document is valid but missing the 'Investor' field," or "Validation failed due to multiple missing critical fields like 'Valuation' and 'Investment Amount.'")
+Return ONLY the one-sentence summary as a string.
 """
+        headers = {"Content-Type": "application/json"}
+        payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
-    headers = {"Content-Type": "application/json"}
-    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+        try:
+            log("Sending deep validation request to Gemini for AI summary...")
+            resp = requests.post(GEMINI_URL, headers=headers, json=payload, timeout=60)
 
-    log("Sending deep validation request to Gemini...")
+            if resp.status_code == 200:
+                ai_summary = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            else:
+                ai_summary = "Error: AI summary generation failed due to API error."
+                issues.append(f"Gemini API error: {resp.status_code}")
 
-    resp = requests.post(GEMINI_URL, headers=headers, json=payload, timeout=60)
+        except requests.exceptions.RequestException as e:
+            ai_summary = f"Error: AI summary failed due to a network issue: {e}"
+            issues.append(str(e))
 
-    if resp.status_code != 200:
-        return {
-            "document_type": document_type,
-            "validated_fields": present,
-            "issues": [f"Gemini API error: {resp.status_code}"],
-            "score": round(completeness_score),
-            "summary": "Base validation only.",
-            "status": "Needs Review ⚠️",
-        }
-
-    ai_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-
-    parsed = extract_json(ai_text)
-    if not parsed:
-        return {
-            "document_type": document_type,
-            "validated_fields": present,
-            "issues": ["Could not parse AI deep validation."],
-            "score": round(completeness_score),
-            "summary": "Base validation only.",
-            "status": "Needs Review ⚠️",
-        }
 
     # ---------------------------------------------------------
-    # Final scoring
+    # 5. Final result
     # ---------------------------------------------------------
-    parsed["score"] = round((parsed.get("score", 0) + completeness_score) / 2)
-    parsed["document_type"] = document_type
-
-    if parsed["score"] >= 85:
-        parsed["status"] = "Validated ✅"
-    elif parsed["score"] >= 60:
-        parsed["status"] = "Needs Review ⚠️"
-    else:
-        parsed["status"] = "Failed ❌"
-
-    return parsed
+    return {
+        "document_type": document_type,
+        "validated_fields": {k: v for k, v in extracted_fields.items() if k in required_fields},
+        "issues": issues,
+        "score": round(completeness_score),
+        "summary": summary,
+        "ai_summary": ai_summary,
+        "status": status,
+    }

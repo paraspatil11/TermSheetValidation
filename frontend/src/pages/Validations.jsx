@@ -53,9 +53,9 @@ const Validations = () => {
   };
 
   const getStatusIcon = (status) => {
-    if (status === 'Valid' || status === 'Approved') {
+    if (status === 'Validated') {
       return <FiCheckCircle className="text-green-600" />;
-    } else if (status === 'Invalid' || status === 'Rejected') {
+    } else if (status === 'Failed') {
       return <FiXCircle className="text-red-600" />;
     } else {
       return <FiAlertCircle className="text-yellow-600" />;
@@ -63,9 +63,9 @@ const Validations = () => {
   };
 
   const getStatusColor = (status) => {
-    if (status === 'Valid' || status === 'Approved') {
+    if (status === 'Validated') {
       return 'bg-green-100 text-green-800';
-    } else if (status === 'Invalid' || status === 'Rejected') {
+    } else if (status === 'Failed') {
       return 'bg-red-100 text-red-800';
     } else {
       return 'bg-yellow-100 text-yellow-800';
@@ -152,7 +152,7 @@ const Validations = () => {
                 <tr>
                   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
                   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Score</th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Fields Valid</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Summary</th>
                   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Issues</th>
                   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
                 </tr>

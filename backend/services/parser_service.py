@@ -112,39 +112,46 @@ TEXT:
 
 
 # =========================================================
-# 4️⃣ REGEX EXTRACTION
+# 4️⃣ REGEX EXTRACTION (IMPROVED)
 # =========================================================
 def extract_regex(text: str, doc_type: str) -> dict:
     extracted = {}
 
     patterns = {
         # universal
-        "Company Name": [r"Company Name[:\s-]+(.+)"],
-        "Investor": [r"Investor[:\s-]+(.+)"],
-        "Investment Amount": [r"Investment Amount[:\s-]+(.+)"],
-        "Valuation (Pre-Money)": [r"Pre[- ]?Money[:\s-]+(.+)"],
-        "Valuation (Post-Money)": [r"Post[- ]?Money[:\s-]+(.+)"],
-        "Equity to be Issued": [r"Equity[:\s-]+(.+)"],
+        "Company Name": [r"Company Name[:\s-]+(.+?)(?=\n|$)", r"Company[:\s-]+(.+?)(?=\n|$)"],
+        "Investor": [r"Investor[:\s-]+(.+?)(?=\n|$)"],
+        "Investment Amount": [r"Investment Amount[:\s-]+([^,\n]+(?:\d+[.,]\d+)?)", r"Amount[:\s-]+\$?([^,\n]+(?:\d+[.,]\d+)?)"],
+        "Valuation (Pre-Money)": [r"Pre[- ]?Money[:\s-]+\$?([^,\n]+(?:\d+[.,]\d+)?)"],
+        "Valuation (Post-Money)": [r"Post[- ]?Money[:\s-]+\$?([^,\n]+(?:\d+[.,]\d+)?)"],
+        "Equity to be Issued": [r"Equity[:\s-]+([^,\n]+%?)"],
+        "Date": [
+            r"Date[:\s-]+(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})",
+            r"(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})"
+        ],
+        "Amount": [r"Amount[:\s-]+\$?([^,\n]+(?:\d+[.,]\d+)?)"],
 
         # structured notes
-        "Issuer": [r"Issuer[:\s-]+(.+)"],
+        "Issuer": [r"Issuer[:\s-]+(.+?)(?=\n|$)"],
         "ISIN": [r"ISIN[:\s-]+([A-Z0-9]+)"],
-        "Issue Date": [r"Issue Date[:\s-]+(.+)"],
-        "Redemption Date": [r"Redemption Date[:\s-]+(.+)"],
-        "Underlying Asset": [r"Underlying[:\s-]+(.+)"],
-        "Strike Level": [r"Strike[:\s-]+(.+)"],
-        "Autocall Barrier": [r"Autocall[:\s-]+(.+)"],
-        "Knock-in Barrier": [r"Knock[- ]?in[:\s-]+(.+)"],
-        "Calculation Amount": [r"Calculation Amount[:\s-]+(.+)"],
-        "Coupon Rate": [r"Coupon[:\s-]+(.+)"],
+        "Issue Date": [r"Issue Date[:\s-]+(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})"],
+        "Redemption Date": [r"Redemption Date[:\s-]+(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})"],
+        "Underlying Asset": [r"Underlying[:\s-]+(.+?)(?=\n|$)"],
+        "Strike Level": [r"Strike[:\s-]+([^,\n]+)"],
+        "Autocall Barrier": [r"Autocall[:\s-]+(.+?)(?=\n|$)"],
+        "Knock-in Barrier": [r"Knock[- ]?in[:\s-]+(.+?)(?=\n|$)"],
+        "Calculation Amount": [r"Calculation Amount[:\s-]+\$?([^,\n]+(?:\d+[.,]\d+)?)"],
+        "Coupon Rate": [r"Coupon[:\s-]+([^,\n%]+%?)"],
     }
 
     for key, regs in patterns.items():
         for reg in regs:
             m = re.search(reg, text, re.I)
             if m:
-                extracted[key] = m.group(1).strip()
-                break
+                value = m.group(1).strip()
+                if value and value.lower() not in ["n/a", "na", "none"]:
+                    extracted[key] = value
+                    break
 
     log_to_file(f"Regex extracted fields: {list(extracted.keys())}")
     return extracted
@@ -161,12 +168,13 @@ def extract_ai(text: str, doc_type: str) -> dict:
             "structured_note": [
                 "Issuer", "ISIN", "Issue Date", "Redemption Date",
                 "Underlying Asset", "Strike Level", "Autocall Barrier",
-                "Knock-in Barrier", "Calculation Amount", "Coupon Rate"
+                "Knock-in Barrier", "Calculation Amount", "Coupon Rate",
+                "Date", "Amount"
             ],
             "startup_equity": [
                 "Company Name", "Investor", "Investment Amount",
                 "Valuation (Pre-Money)", "Valuation (Post-Money)",
-                "Equity to be Issued"
+                "Equity to be Issued", "Date", "Amount"
             ]
         }
 
@@ -174,26 +182,40 @@ def extract_ai(text: str, doc_type: str) -> dict:
 
         prompt = f"""
 Extract the following fields from the term sheet.
-Return ONLY strict JSON.
-Missing fields must be null.
+Return ONLY valid JSON.
+For missing fields, use null.
+For Date fields, extract ANY date found in format YYYY-MM-DD or DD/MM/YYYY.
+For Amount fields, extract ANY monetary value with currency symbol.
 
-Fields:
-{target_fields}
+Fields to extract:
+{json.dumps(target_fields)}
 
-Text:
-{text[:6000]}
+Term Sheet Text:
+{text[:8000]}
+
+Return ONLY JSON object:
 """
 
         resp = model.generate_content(prompt)
         raw = resp.text.strip()
-        raw = raw.replace("```json", "").replace("```", "")
+        raw = raw.replace("```json", "").replace("```", "").strip()
 
+        # Extract JSON from response
         match = re.search(r"\{[\s\S]*\}", raw)
-        data = json.loads(match.group(0)) if match else {}
-
-        clean = {k: v for k, v in data.items() if v not in ["", None, "null"]}
+        if not match:
+            log_to_file(f"No JSON found in AI response: {raw[:200]}")
+            return {}
+            
+        data = json.loads(match.group(0))
+        
+        # Clean empty values
+        clean = {k: v for k, v in data.items() if v not in ["", None, "null", "N/A", "NA"]}
+        log_to_file(f"AI extracted: {list(clean.keys())}")
         return clean
 
+    except json.JSONDecodeError as e:
+        log_to_file(f"JSON parse error in AI extraction: {e}")
+        return {}
     except Exception as e:
         log_to_file(f"AI extraction error: {e}")
         return {}
@@ -222,15 +244,22 @@ def extract_fields(pdf_path: str, doc_type: str = "unknown") -> dict:
         if doc_type == "unknown":
             doc_type = classify_doc(raw_text)
 
+        # Always run regex first
         regex_fields = extract_regex(raw_text, doc_type)
+        log_to_file(f"Regex fields: {regex_fields}")
 
-        need_ai = doc_type == "structured_note" or len(regex_fields) < 5
-        ai_fields = extract_ai(raw_text, doc_type) if need_ai else {}
+        # Always run AI to fill gaps
+        ai_fields = extract_ai(raw_text, doc_type)
+        log_to_file(f"AI fields: {ai_fields}")
 
+        # Merge with AI fields taking priority for missing required fields
         final = merge_fields(regex_fields, ai_fields)
+        
+        log_to_file(f"Final extracted fields: {final}")
         return final
 
     except Exception as e:
+        log_to_file(f"Extraction error: {e}")
         return {"error": str(e)}
 
 

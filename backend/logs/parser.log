@@ -216,3 +216,80 @@
 2025-11-28T14:25:59.212834 - Document classified (heuristic): structured_note
 2025-11-28T14:25:59.212834 - Regex extracted fields: ['Investor', 'Equity to be Issued', 'Issuer', 'ISIN', 'Issue Date', 'Redemption Date', 'Underlying Asset', 'Strike Level', 'Autocall Barrier', 'Knock-in Barrier', 'Calculation Amount', 'Coupon Rate']
 2025-11-28T14:25:59.441585 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T14:59:13.165264 - Extracted 39143 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_33b4f3b5913048b09e424e402a25856d.pdf
+2025-11-28T14:59:13.167263 - Document classified (heuristic): structured_note
+2025-11-28T14:59:13.171645 - Regex extracted fields: ['Investor', 'Equity to be Issued', 'Issuer', 'ISIN', 'Issue Date', 'Redemption Date', 'Underlying Asset', 'Strike Level', 'Autocall Barrier', 'Knock-in Barrier', 'Calculation Amount', 'Coupon Rate']
+2025-11-28T14:59:13.385686 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T15:06:00.774877 - Extracted 39143 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_ec1153cb02ac49a488fc3ea0889596bd.pdf
+2025-11-28T15:06:00.777883 - Document classified (heuristic): structured_note
+2025-11-28T15:06:00.783443 - Regex extracted fields: ['Investor', 'Equity to be Issued', 'Issuer', 'ISIN', 'Issue Date', 'Redemption Date', 'Underlying Asset', 'Strike Level', 'Autocall Barrier', 'Knock-in Barrier', 'Calculation Amount', 'Coupon Rate']
+2025-11-28T15:06:00.943491 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T15:14:12.131437 - Extracted 726 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_4cd23c187c184f90b82ab091e6d2493b.pdf
+2025-11-28T15:14:12.131437 - Document classified (heuristic): startup_equity
+2025-11-28T15:14:12.133400 - Regex extracted fields: ['Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued']
+2025-11-28T15:25:13.352111 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_62e5c7745b954cca8a80c9d4f249ac82.pdf
+2025-11-28T15:25:13.352111 - Document classified (heuristic): startup_equity
+2025-11-28T15:25:13.353111 - Regex extracted fields: ['Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued']
+2025-11-28T15:28:02.368354 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_afabcd2048084db5b67cfd117ac1b323.pdf
+2025-11-28T15:28:02.368354 - Document classified (heuristic): startup_equity
+2025-11-28T15:28:02.369394 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Equity to be Issued']
+2025-11-28T15:28:02.544198 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:15:47.363213 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_5844bce2dbc94e76818c6f90b4b1fcc1.pdf
+2025-11-28T16:15:47.364271 - Document classified (heuristic): startup_equity
+2025-11-28T16:15:47.368605 - Regex extracted fields: ['Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued']
+2025-11-28T16:16:21.348093 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_dfd0adbaf4384183bab610827ec81e20.pdf
+2025-11-28T16:16:21.350090 - Document classified (heuristic): startup_equity
+2025-11-28T16:16:21.350090 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Equity to be Issued']
+2025-11-28T16:16:21.533686 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:23:27.433567 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_bb483690246942ac99a1d91233fa8eb9.pdf
+2025-11-28T16:23:27.434687 - Document classified (heuristic): startup_equity
+2025-11-28T16:23:27.435733 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Equity to be Issued']
+2025-11-28T16:23:27.571014 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:29:10.545244 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_f4fec51f7b3641c8ac402f5baaa1223a.pdf
+2025-11-28T16:29:10.546581 - Document classified (heuristic): startup_equity
+2025-11-28T16:29:10.550010 - Regex extracted fields: ['Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued']
+2025-11-28T16:37:08.266592 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_0dcc19d6b76a4e5cb2c9a5a414dba894.pdf
+2025-11-28T16:37:08.268832 - Document classified (heuristic): startup_equity
+2025-11-28T16:37:08.276828 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued', 'Amount']
+2025-11-28T16:37:08.278019 - Regex fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': 'USD $1', 'Valuation (Pre-Money)': 'Valuation: USD $8', 'Valuation (Post-Money)': 'Valuation: USD $9', 'Equity to be Issued': 'Investment', 'Amount': 'USD $1'}
+2025-11-28T16:37:08.493814 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:37:08.494378 - AI fields: {}
+2025-11-28T16:37:08.495491 - Final extracted fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': 'USD $1', 'Valuation (Pre-Money)': 'Valuation: USD $8', 'Valuation (Post-Money)': 'Valuation: USD $9', 'Equity to be Issued': 'Investment', 'Amount': 'USD $1'}
+2025-11-28T16:39:00.052032 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_c9108ce552a14947ab7d5b4a430c0630.pdf
+2025-11-28T16:39:00.053038 - Document classified (heuristic): startup_equity
+2025-11-28T16:39:00.054035 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Equity to be Issued', 'Amount']
+2025-11-28T16:39:00.054035 - Regex fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': '$1', 'Equity to be Issued': 'Term Sheet', 'Amount': '1'}
+2025-11-28T16:39:00.168179 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:39:00.168179 - AI fields: {}
+2025-11-28T16:39:00.168179 - Final extracted fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': '$1', 'Equity to be Issued': 'Term Sheet', 'Amount': '1'}
+2025-11-28T16:40:03.541818 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_d3e9105ea4ae42048a66bed839c5c8cb.pdf
+2025-11-28T16:40:03.541818 - Document classified (heuristic): startup_equity
+2025-11-28T16:40:03.543266 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Equity to be Issued', 'Amount']
+2025-11-28T16:40:03.543266 - Regex fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': '$1', 'Equity to be Issued': 'Term Sheet', 'Amount': '1'}
+2025-11-28T16:40:03.663368 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:40:03.664897 - AI fields: {}
+2025-11-28T16:40:03.664897 - Final extracted fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': '$1', 'Equity to be Issued': 'Term Sheet', 'Amount': '1'}
+2025-11-28T16:44:35.774543 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_a2b87473fbcc4ff189ed2237592da2a1.pdf
+2025-11-28T16:44:35.775547 - Document classified (heuristic): startup_equity
+2025-11-28T16:44:35.784776 - Extracted 584 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_a2b87473fbcc4ff189ed2237592da2a1.pdf
+2025-11-28T16:44:35.789800 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Equity to be Issued', 'Amount']
+2025-11-28T16:44:35.790816 - Regex fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': '$1', 'Equity to be Issued': 'Term Sheet', 'Amount': '1'}
+2025-11-28T16:44:35.988706 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T16:44:35.988706 - AI fields: {}
+2025-11-28T16:44:35.990161 - Final extracted fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': '$1', 'Equity to be Issued': 'Term Sheet', 'Amount': '1'}
+2025-11-28T22:14:13.097328 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_2631159f0eba4be0b230b0d0245180b4.pdf
+2025-11-28T22:14:13.099345 - Document classified (heuristic): startup_equity
+2025-11-28T22:14:13.126757 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_2631159f0eba4be0b230b0d0245180b4.pdf
+2025-11-28T22:14:13.135410 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued', 'Amount']
+2025-11-28T22:14:13.136418 - Regex fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': 'USD $1', 'Valuation (Pre-Money)': 'Valuation: USD $8', 'Valuation (Post-Money)': 'Valuation: USD $9', 'Equity to be Issued': 'Investment', 'Amount': 'USD $1'}
+2025-11-28T22:14:13.415550 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T22:14:13.417065 - AI fields: {}
+2025-11-28T22:14:13.418084 - Final extracted fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': 'USD $1', 'Valuation (Pre-Money)': 'Valuation: USD $8', 'Valuation (Post-Money)': 'Valuation: USD $9', 'Equity to be Issued': 'Investment', 'Amount': 'USD $1'}
+2025-11-28T22:14:48.583450 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_a1000bd50188437293290708218bb745.pdf
+2025-11-28T22:14:48.585965 - Document classified (heuristic): startup_equity
+2025-11-28T22:14:48.619320 - Extracted 1937 chars from PDF: C:\termsheet validation\changu-mangu\backend\routes\..\uploads\uploaded_a1000bd50188437293290708218bb745.pdf
+2025-11-28T22:14:48.621139 - Regex extracted fields: ['Company Name', 'Investor', 'Investment Amount', 'Valuation (Pre-Money)', 'Valuation (Post-Money)', 'Equity to be Issued', 'Amount']
+2025-11-28T22:14:48.622222 - Regex fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': 'USD $1', 'Valuation (Pre-Money)': 'Valuation: USD $8', 'Valuation (Post-Money)': 'Valuation: USD $9', 'Equity to be Issued': 'Investment', 'Amount': 'USD $1'}
+2025-11-28T22:14:48.735190 - AI extraction error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-11-28T22:14:48.735764 - AI fields: {}
+2025-11-28T22:14:48.736900 - Final extracted fields: {'Company Name': 'InnovateTech Solutions Inc.', 'Investor': 'Visionary Ventures LLC', 'Investment Amount': 'USD $1', 'Valuation (Pre-Money)': 'Valuation: USD $8', 'Valuation (Post-Money)': 'Valuation: USD $9', 'Equity to be Issued': 'Investment', 'Amount': 'USD $1'}

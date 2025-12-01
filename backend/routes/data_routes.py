@@ -1,8 +1,7 @@
-# backend/routes/data_routes.py
-
 from fastapi import APIRouter, HTTPException
 from database.mongodb_config import db
 from bson import ObjectId
+import pymongo
 
 router = APIRouter()
 
@@ -10,7 +9,7 @@ router = APIRouter()
 async def get_all_uploads():
     """Get all uploaded files"""
     try:
-        uploads = await db["uploads"].find({}).to_list(length=None)
+        uploads = await db["uploads"].find({}).sort("_id", pymongo.DESCENDING).to_list(length=None)
         
         # Convert ObjectId to string for JSON serialization
         for upload in uploads:
@@ -25,9 +24,10 @@ async def get_all_uploads():
 
 @router.get("/validations")
 async def get_all_validations():
-    """Get all validation results"""
+    """Get all validation results, sorted by most recent"""
     try:
-        validations = await db["validation_results"].find({}).to_list(length=None)
+        # Sort by _id descending to get the most recent validations first
+        validations = await db["validation_results"].find({}).sort("_id", pymongo.DESCENDING).to_list(length=None)
         
         # Convert ObjectId to string for JSON serialization
         for validation in validations:

@@ -10,7 +10,7 @@ const ValidationResults = ({ validationData }) => {
     );
   }
 
-  const { score, status, issues, validated_fields, summary } = validationData;
+  const { score, status, issues, validated_fields, summary, ai_summary } = validationData;
 
   const chartData = [
     { name: 'Valid', value: score || 0, color: '#10b981' },
@@ -18,9 +18,9 @@ const ValidationResults = ({ validationData }) => {
   ];
 
   const getStatusIcon = () => {
-    if (status === 'Valid' || status === 'Approved') {
+    if (status === 'Validated') {
       return <FiCheckCircle className="text-green-600 text-2xl" />;
-    } else if (status === 'Invalid' || status === 'Rejected') {
+    } else if (status === 'Failed') {
       return <FiXCircle className="text-red-600 text-2xl" />;
     } else {
       return <FiAlertCircle className="text-yellow-600 text-2xl" />;
@@ -28,9 +28,9 @@ const ValidationResults = ({ validationData }) => {
   };
 
   const getStatusColor = () => {
-    if (status === 'Valid' || status === 'Approved') {
+    if (status === 'Validated') {
       return 'bg-green-100 text-green-800';
-    } else if (status === 'Invalid' || status === 'Rejected') {
+    } else if (status === 'Failed') {
       return 'bg-red-100 text-red-800';
     } else {
       return 'bg-yellow-100 text-yellow-800';
@@ -68,7 +68,6 @@ const ValidationResults = ({ validationData }) => {
                   ))}
                 </Pie>
                 <Tooltip />
-                <Legend />
               </PieChart>
             </ResponsiveContainer>
             <div className="text-center mt-4">
@@ -78,15 +77,14 @@ const ValidationResults = ({ validationData }) => {
           </div>
 
           {/* Summary Stats */}
-          <div>
+          <div className="space-y-4">
             <h3 className="text-lg font-semibold text-gray-700 mb-4">Summary</h3>
-            <div className="space-y-4">
-              {summary && Object.entries(summary).map(([key, value]) => (
-                <div key={key} className="flex justify-between items-center pb-3 border-b border-gray-200">
-                  <span className="text-gray-600 capitalize">{key.replace(/_/g, ' ')}</span>
-                  <span className="font-semibold text-gray-900">{value}</span>
-                </div>
-              ))}
+            <div className="p-4 bg-gray-50 rounded-lg">
+                <p className="text-gray-800">{summary}</p>
+            </div>
+            <h3 className="text-lg font-semibold text-gray-700 mb-4">AI Summary</h3>
+            <div className="p-4 bg-blue-50 rounded-lg">
+                <p className="text-gray-800">{ai_summary}</p>
             </div>
           </div>
         </div>
@@ -111,7 +109,7 @@ const ValidationResults = ({ validationData }) => {
       )}
 
       {/* Validated Fields */}
-      {validated_fields && (
+      {validated_fields && Object.keys(validated_fields).length > 0 && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Validated Fields</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

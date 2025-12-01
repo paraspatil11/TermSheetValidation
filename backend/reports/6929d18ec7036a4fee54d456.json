@@ -1,0 +1,20 @@
+{
+    "_id": "6929d18ec7036a4fee54d456",
+    "upload_id": "6929d180c7036a4fee54d455",
+    "document_type": "startup_equity",
+    "validated_fields": {
+        "Company Name": "InnovateTech Solutions Inc.",
+        "Investor": "Visionary Ventures LLC",
+        "Investment Amount": "USD $1",
+        "Valuation (Pre-Money)": "Valuation: USD $8",
+        "Valuation (Post-Money)": "Valuation: USD $9",
+        "Equity to be Issued": "Investment"
+    },
+    "issues": [
+        "Missing required fields: Date"
+    ],
+    "score": 86,
+    "summary": "6/7 required fields present.",
+    "ai_summary": "Validation failed due to the missing 'Date' field, though all other required fields are present.",
+    "status": "Validated"
+}

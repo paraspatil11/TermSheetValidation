@@ -8,4 +8,6 @@ class ValidationModel(BaseModel):
     master_fields: Dict
     mismatches: List[Dict]
     validation_score: float
+    summary: str
+    ai_summary: str
     created_at: datetime = datetime.utcnow()
