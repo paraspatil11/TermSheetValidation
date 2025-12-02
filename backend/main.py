@@ -12,7 +12,11 @@ from routes.auth_routes import router as auth_router
 from routes.data_routes import router as data_router
 from routes.compare_routes import router as compare_router   # ⭐ NEW
 
-app = FastAPI(title="AI Term Sheet Validation System")
+app = FastAPI(
+    title="AI Term Sheet Validation System",
+    docs_url="/api/docs",             # ⭐ move docs under /api
+    openapi_url="/api/openapi.json",
+)
 
 # ⭐ CORS SETTINGS
 app.add_middleware(
@@ -45,5 +49,10 @@ app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
 
 # ⭐ ROOT ENDPOINT
 @app.get("/")
+def root_plain():
+    return {"status": "Backend running successfully ✅"}
+
+@app.get("/api")
 def home():
     return {"status": "Backend running successfully ✅"}
+
