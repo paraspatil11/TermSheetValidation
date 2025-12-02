@@ -47,12 +47,14 @@ os.makedirs(uploads_dir, exist_ok=True)
 app.mount("/reports", StaticFiles(directory=reports_dir), name="reports")
 app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
 
-# ⭐ ROOT ENDPOINT
+
 @app.get("/")
 def root_plain():
     return {"status": "Backend running successfully ✅"}
 
-@app.get("/api")
-def home():
-    return {"status": "Backend running successfully ✅"}
+# ✅ OPTIONAL: explicit API health endpoint (different path)
+@app.get("/api/health")
+def api_health():
+    return {"status": "Backend API healthy ✅"}
+
 
