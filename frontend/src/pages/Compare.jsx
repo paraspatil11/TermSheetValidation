@@ -12,7 +12,7 @@ export default function Compare() {
     formData.append("input_file", inputFile);  // MATCH BACKEND
 
     const res = await axios.post(
-      "http://localhost:8000/api/compare/termsheets",
+      `${import.meta.env.VITE_API_BASE_URL}/api/compare/compare_term_sheets`,
       formData,
       { headers: { "Content-Type": "multipart/form-data" } }
     );
